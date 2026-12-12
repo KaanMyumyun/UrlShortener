@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CreateShortUrl } from "../api/Urlapi";
 import type { ShortenUrlRequest } from "../api/Urlapi";
+import ServerStatus from "../components/ServerStatus";
 
 export default function UrlShortener() {
   const [url, setUrl] = useState("");
@@ -94,6 +95,8 @@ export default function UrlShortener() {
           >
             Transform long URLs into short, shareable links instantly
           </p>
+
+          <ServerStatus />
         </div>
 
         {/* Main Content */}

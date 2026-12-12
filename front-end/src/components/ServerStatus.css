@@ -1,0 +1,22 @@
+.server-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.server-dot--waking {
+  animation: server-dot-pulse 1200ms ease-in-out infinite;
+}
+
+@keyframes server-dot-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .server-dot--waking {
+    animation: none;
+  }
+}
