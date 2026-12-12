@@ -57,6 +57,17 @@ export async function CreateShortUrl(dto: ShortenUrlRequest): Promise<string> {
   }
 }
 
+// Any reply from the API, even a 404, means the server is awake.
+// The root path matches no route, so it never touches the database.
+export async function probeApi(signal?: AbortSignal) {
+  const timeout = AbortSignal.timeout(90_000);
+  await fetch(`${BASE_DOMAIN}/`, {
+    mode: 'no-cors',
+    cache: 'no-store',
+    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+  });
+}
+
 export function ReturnUrl(shortUrl: string) {
   const code = shortUrl.split('/').pop();
   window.location.href = `${BASE_DOMAIN}/${code}`;
